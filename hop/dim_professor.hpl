@@ -11,14 +11,14 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/12/04 16:41:54.693</created_date>
-    <modified_date>2026/12/05 23:31:23.015</modified_date>
+    <modified_date>2026/12/06 00:08:25.319</modified_date>
     <created_hop_version>2.20.0</created_hop_version>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
   <transform>
     <type>CSVInput</type>
-    <name>ler_componentes</name>
-    <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dados\com-csv-componentes-curriculares-da-ufs.csv</filename>
+    <name>ler_docentes</name>
+    <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dados\doc-csv-docentes-da-ufs.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
     <header>Y</header>
@@ -35,41 +35,8 @@
     <namingScheme/>
     <fields>
       <field>
-        <name>id_componente</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>nivel</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>tipo_componente</name>
-        <length>10</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>codigo</name>
-        <length>9</length>
+        <name>siape</name>
+        <length>7</length>
         <type>String</type>
         <format/>
         <trim_type>none</trim_type>
@@ -80,7 +47,7 @@
       </field>
       <field>
         <name>nome</name>
-        <length>30</length>
+        <length>36</length>
         <type>String</type>
         <format/>
         <trim_type>none</trim_type>
@@ -90,8 +57,8 @@
         <group>,</group>
       </field>
       <field>
-        <name>departamento</name>
-        <length>3</length>
+        <name>tipo_jornada_trabalho</name>
+        <length>19</length>
         <type>String</type>
         <format/>
         <trim_type>none</trim_type>
@@ -101,246 +68,70 @@
         <group>,</group>
       </field>
       <field>
-        <name>codigo_antigo</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
+        <name>formacao</name>
+        <length>14</length>
+        <type>String</type>
+        <format/>
         <trim_type>none</trim_type>
-        <precision>0</precision>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>vinculo</name>
+        <length>20</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>categoria</name>
+        <length>43</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>classe_funcional</name>
+        <length>21</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>lotacao</name>
+        <length>66</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>data_admissao</name>
+        <length>-1</length>
+        <type>Date</type>
+        <format>dd/MM/yyyy</format>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
         <currency>$</currency>
         <decimal>,</decimal>
         <group>.</group>
-      </field>
-      <field>
-        <name>ch_total</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>cr_total</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>ch_aula</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>ch_laboratorio</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>ch_estagio</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>ch_dedicada_docente</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>ch_ead</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>equivalencia</name>
-        <length>0</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>pre_requisito</name>
-        <length>17</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>co_requisito</name>
-        <length>0</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>ementa</name>
-        <length>484</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>bibliografia</name>
-        <length>0</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>curso</name>
-        <length>0</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>ativo</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>num_unidades</name>
-        <length>15</length>
-        <type>Integer</type>
-        <format>#</format>
-        <trim_type>none</trim_type>
-        <precision>0</precision>
-        <currency>$</currency>
-        <decimal>,</decimal>
-        <group>.</group>
-      </field>
-      <field>
-        <name>tem_orientador</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>aceita_subturma</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>permite_horario_flexivel</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>permite_horario_docente_flexivel</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>conteudo_variavel</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-      </field>
-      <field>
-        <name>eminentemente_pratica</name>
-        <length>1</length>
-        <type>String</type>
-        <format/>
-        <trim_type>none</trim_type>
-        <precision>-1</precision>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
       </field>
     </fields>
     <distribute>Y</distribute>
@@ -360,25 +151,25 @@
     <name>Select values</name>
     <fields>
       <field>
-        <name>codigo</name>
-        <rename/>
-        <length>-2</length>
-        <precision>-2</precision>
-      </field>
-      <field>
         <name>nome</name>
         <rename/>
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
-        <name>departamento</name>
+        <name>tipo_jornada_trabalho</name>
+        <rename>jornada_trabalho</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>formacao</name>
         <rename/>
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
-        <name>cr_total</name>
+        <name>lotacao</name>
         <rename/>
         <length>-2</length>
         <precision>-2</precision>
@@ -404,7 +195,7 @@
       <condition>
         <negated>N</negated>
         <operator>-</operator>
-        <leftvalue>codigo</leftvalue>
+        <leftvalue>nome</leftvalue>
         <function>IS NOT NULL</function>
         <conditions/>
       </condition>
@@ -433,10 +224,10 @@
       <schema/>
       <table>dim_departamento</table>
       <key>
-        <name>departamento</name>
+        <name>lotacao</name>
         <name2/>
         <condition>=</condition>
-        <field>codigo</field>
+        <field>nome</field>
       </key>
       <value>
         <name>sk_departamento</name>
@@ -466,7 +257,7 @@
     <name>Sort rows</name>
     <fields>
       <field>
-        <name>codigo</name>
+        <name>nome</name>
         <ascending>Y</ascending>
         <case_sensitive>N</case_sensitive>
         <collator_enabled>N</collator_enabled>
@@ -500,7 +291,7 @@
     <count_field/>
     <fields>
       <field>
-        <name>codigo</name>
+        <name>nome</name>
         <case_insensitive>N</case_insensitive>
       </field>
     </fields>
@@ -523,7 +314,7 @@
     <name>Table output</name>
     <connection>dw_destino</connection>
     <schema>public</schema>
-    <table>dim_disciplina</table>
+    <table>dim_professor</table>
     <commit>1000</commit>
     <truncate>N</truncate>
     <only_when_have_rows>N</only_when_have_rows>
@@ -546,20 +337,20 @@
     <change_column_types>N</change_column_types>
     <fields>
       <field>
-        <stream_name>codigo</stream_name>
-        <column_name>codigo</column_name>
-      </field>
-      <field>
         <stream_name>nome</stream_name>
         <column_name>nome</column_name>
       </field>
       <field>
-        <stream_name>cr_total</stream_name>
-        <column_name>cr_total</column_name>
+        <stream_name>jornada_trabalho</stream_name>
+        <column_name>jornada_trabalho</column_name>
+      </field>
+      <field>
+        <stream_name>formacao</stream_name>
+        <column_name>formacao</column_name>
       </field>
       <field>
         <stream_name>sk_departamento</stream_name>
-        <column_name>sk_departamento</column_name>
+        <column_name>sk_departamento_lotacao</column_name>
       </field>
     </fields>
     <distribute>Y</distribute>
@@ -576,7 +367,7 @@
   </transform>
   <order>
     <hop>
-      <from>ler_componentes</from>
+      <from>ler_docentes</from>
       <to>Select values</to>
       <enabled>Y</enabled>
     </hop>
