@@ -39,15 +39,29 @@ CREATE TABLE IF NOT EXISTS dim_semestre (
 -- ---------- FATO ----------
 CREATE TABLE IF NOT EXISTS fato_turma (
   sk_fato SERIAL PRIMARY KEY,
-  codigo_turma     VARCHAR(50),
-  sk_professor     INT REFERENCES dim_professor(sk_professor),
-  sk_disciplina    INT REFERENCES dim_disciplina(sk_disciplina),
+  codigo_turma     VARCHAR(50) NOT NULL,
+  sk_disciplina    INT NOT NULL REFERENCES dim_disciplina(sk_disciplina),
   sk_departamento  INT REFERENCES dim_departamento(sk_departamento),
-  sk_semestre      INT REFERENCES dim_semestre(sk_semestre),
-  qtd_matriculados INT,
+  sk_semestre      INT NOT NULL REFERENCES dim_semestre(sk_semestre),
+  qtd_matriculados INT NOT NULL,
   media_notas      NUMERIC(5,2),
   qtd_aprovados    INT,
   qtd_reprovados   INT
+);
+
+-- A turma pode ter mais de um professor; a ponte evita duplicar as medidas da fato.
+CREATE TABLE IF NOT EXISTS bridge_turma_professor (
+  sk_fato INT NOT NULL REFERENCES fato_turma(sk_fato) ON DELETE CASCADE,
+  sk_professor INT NOT NULL REFERENCES dim_professor(sk_professor),
+  PRIMARY KEY (sk_fato, sk_professor)
+);
+
+-- Mantém explícitos os nomes de docentes que não foram localizados na dimensão.
+CREATE TABLE IF NOT EXISTS etl_docente_nao_encontrado (
+  id_erro BIGSERIAL PRIMARY KEY,
+  sk_fato INT NOT NULL REFERENCES fato_turma(sk_fato) ON DELETE CASCADE,
+  codigo_turma VARCHAR(50) NOT NULL,
+  nome_informado VARCHAR(255)
 );
 
 -- ---------- USUARIO DO ETL ----------
@@ -63,7 +77,10 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO etl_user;
 -- UNION ALL SELECT 'dim_disciplina', COUNT(*) FROM dim_disciplina
 -- UNION ALL SELECT 'dim_professor', COUNT(*) FROM dim_professor
 -- UNION ALL SELECT 'dim_semestre', COUNT(*) FROM dim_semestre
--- UNION ALL SELECT 'fato_turma', COUNT(*) FROM fato_turma;
+-- UNION ALL SELECT 'fato_turma', COUNT(*) FROM fato_turma
+-- UNION ALL SELECT 'bridge_turma_professor', COUNT(*) FROM bridge_turma_professor;
 
 -- ---------- UTIL: esvaziar antes da apresentacao ----------
--- TRUNCATE fato_turma, dim_professor, dim_disciplina, dim_semestre, dim_departamento RESTART IDENTITY CASCADE;
+-- TRUNCATE etl_docente_nao_encontrado, bridge_turma_professor, fato_turma,
+--   dim_professor, dim_disciplina, dim_semestre, dim_departamento
+--   RESTART IDENTITY CASCADE;

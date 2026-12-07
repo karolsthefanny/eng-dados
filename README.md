@@ -60,15 +60,15 @@ python main.py
 
 ## Parte 2 — NoSQL (MongoDB Atlas / AWS)
 
-A pasta `parte2_mongo/` mapeia todas as 16 tabelas de `universidade.sql` para **11 coleções** no MongoDB Atlas, com validadores `$jsonSchema`, índices únicos, script de migração (via PostgreSQL ou fallback direto do `universidade.sql`) e aplicação CRUD de terminal para `usuario`, `estudante`, `vinculo` e `curso`.
+A pasta `mongo/` mapeia todas as 16 tabelas de `universidade.sql` para **11 coleções** no MongoDB Atlas, com validadores `$jsonSchema`, índices únicos, script de migração (via PostgreSQL ou fallback direto do `universidade.sql`) e aplicação CRUD de terminal para `usuario`, `estudante`, `vinculo` e `curso`.
 
-### Arquivos principais (`parte2_mongo/`)
+### Arquivos principais (`mongo/`)
 
-- `parte2_mongo/MAPEAMENTO.md`: justificativa de embedding vs. referência tabela por tabela, exemplos JSON de cada coleção e estratégia de garantia das restrições.
-- `parte2_mongo/mongo_db.py`: conexão PyMongo via `.env` (`MONGO_URI`, `MONGO_DB`) e formatação JSON.
-- `parte2_mongo/criar_colecoes.py`: cria as 11 coleções com validadores `$jsonSchema` e índices únicos.
-- `parte2_mongo/migrar_postgres_para_mongo.py`: migra os dados do PostgreSQL (via `psycopg2`) para o MongoDB no formato mapeado; aceita fallback direto de `universidade.sql` (`--fonte auto|postgres|sql`).
-- `parte2_mongo/crud_mongo.py`: menu interativo de terminal para CRUD de `usuario`, `estudante`, `vinculo` e `curso`, exibindo o documento afetado e a contagem antes/depois.
+- `mongo/MAPEAMENTO.md`: justificativa de embedding vs. referência tabela por tabela, exemplos JSON de cada coleção e estratégia de garantia das restrições.
+- `mongo/mongo_db.py`: conexão PyMongo via `.env` (`MONGO_URI`, `MONGO_DB`) e formatação JSON.
+- `mongo/criar_colecoes.py`: cria as 11 coleções com validadores `$jsonSchema` e índices únicos.
+- `mongo/migrar_postgres_para_mongo.py`: migra os dados do PostgreSQL (via `psycopg2`) para o MongoDB no formato mapeado; aceita fallback direto de `universidade.sql` (`--fonte auto|postgres|sql`).
+- `mongo/crud_mongo.py`: menu interativo de terminal para CRUD de `usuario`, `estudante`, `vinculo` e `curso`, exibindo o documento afetado e a contagem antes/depois.
 
 ### Configuração e execução (Parte 2)
 
@@ -78,27 +78,52 @@ A pasta `parte2_mongo/` mapeia todas as 16 tabelas de `universidade.sql` para **
 pip install -r requirements.txt
 ```
 
-2. Preencha `MONGO_URI` e `MONGO_DB` no `.env` (na raiz do repositório ou em `parte2_mongo/.env`, usando `.env.example` como modelo).
+2. Preencha `MONGO_URI` e `MONGO_DB` no `.env` (na raiz do repositório ou em `mongo/.env`, usando `.env.example` como modelo).
 
 3. Crie as coleções com `$jsonSchema` e índices únicos:
 
 ```bash
-python parte2_mongo/criar_colecoes.py
+python mongo/criar_colecoes.py
 ```
 
 4. Migre os dados do PostgreSQL para o MongoDB (ou use `--fonte sql` para carregar direto de `universidade.sql`):
 
 ```bash
-python parte2_mongo/migrar_postgres_para_mongo.py
+python mongo/migrar_postgres_para_mongo.py
 # Ou forçando leitura direta de universidade.sql:
-python parte2_mongo/migrar_postgres_para_mongo.py --fonte sql
+python mongo/migrar_postgres_para_mongo.py --fonte sql
 ```
 
 5. Execute o menu CRUD no MongoDB:
 
 ```bash
-python parte2_mongo/crud_mongo.py
+python mongo/crud_mongo.py
 ```
+
+## Parte 3 — ETL no Apache Hop
+
+O esquema estrela e as pipelines ficam em `hop/`. Execute `hop/sql/criar_esquema_estrela.sql`
+em uma instalacao nova. Para o DW ja existente, execute `hop/sql/migrar_fato_turma_com_ponte.sql`
+no banco `dw_universidade` antes de abrir `hop/fato_turma.hpl`.
+
+A pipeline `fato_turma.hpl` le os CSVs de turmas em `hop/dados/`, procura disciplina e semestre
+nas dimensoes e grava uma linha de fato por linha de origem. Ela retorna o `sk_fato` gerado,
+separa os docentes por virgula e grava as associacoes em `bridge_turma_professor`. Nomes vazios
+ou sem correspondencia em `dim_professor` sao registrados em `etl_docente_nao_encontrado`.
+O carregamento da fato confirma cada linha antes de enviar sua chave gerada para a ponte e a
+tabela de auditoria, preservando a integridade das chaves estrangeiras.
+
+Execute primeiro as pipelines das dimensoes e depois `fato_turma.hpl`, usando a conexao Hop
+`dw_destino`. Antes de recarregar os dados, esvazie as tabelas da carga anterior:
+
+```sql
+TRUNCATE etl_docente_nao_encontrado, bridge_turma_professor, fato_turma RESTART IDENTITY;
+```
+
+A combinacao `codigo_turma`, `codigo_componente`, `ano`, `periodo`, `campus_turma` e `local`
+se repete em 12 pares nos CSVs atuais. A pipeline preserva cada linha de origem com um `sk_fato`
+proprio, sem descartar registros automaticamente. Revise essas repeticoes antes de interpretar
+somas agregadas.
 
 ## Equipe
 
