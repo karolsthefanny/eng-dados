@@ -1,9 +1,12 @@
 # Engenharia-de-Dados-UFS
-Trabalho Prático de Engenharia de Dados (UFS) - CRUD Relacional (PostgreSQL), NoSQL (MongoDB) e ETL (Apache Hop).
+Repositório do projeto da disciplina de Engenharia de Dados (Universidade Federal de Sergipe), dividido em três etapas: persistência relacional no PostgreSQL, modelagem e CRUD orientado a documentos no MongoDB e pipelines de ETL no Apache Hop para carga de um Data Warehouse.
 
-## Sobre o trabalho
+## O que foi construído
 
-Desenvolvimento de aplicações em bancos de dados relacionais e não relacionais e implementação de rotinas de integração dos dados num banco de dados no esquema estrela.
+O projeto gira em torno do domínio acadêmico de uma universidade (usuários, professores, disciplinas, turmas e alocações) e cobre o ciclo completo do dado:
+1. **Banco Relacional (PostgreSQL na AWS RDS):** criação do schema `universidade` e implementação de uma interface de linha de comando (CLI) em Python para manipular os registros.
+2. **Banco NoSQL (MongoDB Atlas):** migração do modelo relacional para 11 coleções validadas com `$jsonSchema` e operações CRUD sobre documentos.
+3. **ETL e Data Warehouse (Apache Hop):** extração dos dados brutos (CSVs institucionais, PostgreSQL e MongoDB), limpeza e carga em um esquema estrela (`dw_universidade`).
 
 ## CRUD Relacional (PostgreSQL / AWS RDS)
 
