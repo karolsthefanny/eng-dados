@@ -601,6 +601,51 @@ FROM universidade.disciplina</sql>
     </partitioning>
     <attributes/>
   </transform>
+  <transform>
+    <type>MongoDbInput</type>
+    <name>ler_mongo</name>
+    <json_field_name>json</json_field_name>
+    <fields_name/>
+    <json_query>[{"$project":{"_id":0,"codigo":"$_id","nome":"$nome","departamento":"$depto_responsavel","cr_total":{"$toInt":"$creditos"}}}]</json_query>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <output_json>N</output_json>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>codigo</field_name>
+        <field_path>$.codigo</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>nome</field_name>
+        <field_path>$.nome</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>departamento</field_name>
+        <field_path>$.departamento</field_path>
+        <field_type>String</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>cr_total</field_name>
+        <field_path>$.cr_total</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <execute_for_each_row>N</execute_for_each_row>
+    <connection>mongo_origem</connection>
+    <collection>disciplinas</collection>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>352</xloc>
+      <yloc>336</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
   <order>
     <hop>
       <from>ler_componentes</from>
@@ -634,6 +679,11 @@ FROM universidade.disciplina</sql>
     </hop>
     <hop>
       <from>ler_postgres</from>
+      <to>Database lookup</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ler_mongo</from>
       <to>Database lookup</to>
       <enabled>Y</enabled>
     </hop>

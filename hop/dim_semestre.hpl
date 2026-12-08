@@ -591,6 +591,41 @@ FROM universidade.semestre</sql>
     </partitioning>
     <attributes/>
   </transform>
+  <transform>
+    <type>MongoDbInput</type>
+    <name>ler_mongo</name>
+    <json_field_name>json</json_field_name>
+    <fields_name/>
+    <json_query>[{"$project":{"_id":0,"ano":{"$toInt":"$ano"},"periodo":{"$toInt":"$semestre"}}}]</json_query>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <output_json>N</output_json>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>ano</field_name>
+        <field_path>$.ano</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>periodo</field_name>
+        <field_path>$.periodo</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <execute_for_each_row>N</execute_for_each_row>
+    <connection>mongo_origem</connection>
+    <collection>semestres</collection>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>368</xloc>
+      <yloc>336</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
   <order>
     <hop>
       <from>Sort rows</from>
@@ -619,6 +654,11 @@ FROM universidade.semestre</sql>
     </hop>
     <hop>
       <from>ler_postgres</from>
+      <to>Sort rows</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ler_mongo</from>
       <to>Sort rows</to>
       <enabled>Y</enabled>
     </hop>
