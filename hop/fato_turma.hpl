@@ -264,7 +264,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>80</xloc>
-      <yloc>160</yloc>
+      <yloc>60</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -309,7 +309,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>560</xloc>
+      <xloc>1040</xloc>
       <yloc>160</yloc>
     </GUI>
     <partitioning>
@@ -354,7 +354,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>720</xloc>
+      <xloc>1200</xloc>
       <yloc>160</yloc>
     </GUI>
     <partitioning>
@@ -403,12 +403,30 @@
         <length>-2</length>
         <precision>-2</precision>
       </field>
+      <field>
+        <name>media_notas</name>
+        <rename>media_notas</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <rename>qtd_aprovados</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <rename>qtd_reprovados</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
       <select_unspecified>N</select_unspecified>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>880</xloc>
+      <xloc>1360</xloc>
       <yloc>160</yloc>
     </GUI>
     <partitioning>
@@ -468,11 +486,23 @@
         <stream_name>qtd_matriculados</stream_name>
         <column_name>qtd_matriculados</column_name>
       </field>
+      <field>
+        <stream_name>media_notas</stream_name>
+        <column_name>media_notas</column_name>
+      </field>
+      <field>
+        <stream_name>qtd_aprovados</stream_name>
+        <column_name>qtd_aprovados</column_name>
+      </field>
+      <field>
+        <stream_name>qtd_reprovados</stream_name>
+        <column_name>qtd_reprovados</column_name>
+      </field>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1040</xloc>
+      <xloc>1520</xloc>
       <yloc>160</yloc>
     </GUI>
     <partitioning>
@@ -497,7 +527,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>240</xloc>
-      <yloc>160</yloc>
+      <yloc>60</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -535,7 +565,177 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
+      <xloc>880</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TableInput</type>
+    <name>ler_postgres</name>
+    <connection>pg_origem</connection>
+    <sql>SELECT t.cod_disc AS codigo_componente,
+       'TURMA ' || LPAD(t.numero::text, 2, '0') AS codigo_turma,
+       t.ano::int AS ano,
+       t.semestre::int AS periodo,
+       UPPER(TRIM(u.nome)) AS nome_docente,
+       COALESCE(c.matriculados, 0)::int AS matriculados,
+       ROUND(c.media::numeric, 2)::float8 AS media_notas,
+       c.aprovados::int AS qtd_aprovados,
+       c.reprovados::int AS qtd_reprovados
+FROM universidade.turma t
+LEFT JOIN (SELECT id_turma, COUNT(*) AS matriculados, AVG(nota) AS media,
+                  COUNT(*) FILTER (WHERE nota &gt;= 5) AS aprovados,
+                  COUNT(*) FILTER (WHERE nota &lt; 5)  AS reprovados
+           FROM universidade.cursa GROUP BY id_turma) c ON c.id_turma = t.id_turma
+LEFT JOIN universidade.leciona l ON l.id_turma = t.id_turma
+LEFT JOIN universidade.professor p ON p.mat_professor = l.mat_professor
+LEFT JOIN universidade.usuario u ON u.cpf = p.cpf</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>260</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Constant</type>
+    <name>metricas_nulas</name>
+    <fields>
+      <field>
+        <name>media_notas</name>
+        <type>Number</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <type>Integer</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <type>Integer</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif />
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
       <xloc>400</xloc>
+      <yloc>60</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>alinhar_csv</name>
+    <fields>
+      <field>
+        <name>codigo_componente</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>codigo_turma</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>ano</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>periodo</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>nome_docente</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>matriculados</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>media_notas</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_aprovados</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>qtd_reprovados</name>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>60</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Append</type>
+    <name>juntar_fontes</name>
+    <head_name>alinhar_csv</head_name>
+    <tail_name>ler_postgres</tail_name>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>720</xloc>
       <yloc>160</yloc>
     </GUI>
     <partitioning>
@@ -552,6 +752,26 @@
     </hop>
     <hop>
       <from>separar_docentes</from>
+      <to>metricas_nulas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>metricas_nulas</from>
+      <to>alinhar_csv</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>alinhar_csv</from>
+      <to>juntar_fontes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ler_postgres</from>
+      <to>juntar_fontes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>juntar_fontes</from>
       <to>buscar_professor</to>
       <enabled>Y</enabled>
     </hop>

@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/12/04 16:41:54.693</created_date>
-    <modified_date>2026/12/04 20:46:45.360</modified_date>
+    <modified_date>2026/12/08 00:44:11.277</modified_date>
     <created_hop_version>2.20.0</created_hop_version>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -171,7 +171,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>96</xloc>
-      <yloc>32</yloc>
+      <yloc>176</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -201,7 +201,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>256</xloc>
-      <yloc>32</yloc>
+      <yloc>176</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -225,7 +225,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>416</xloc>
-      <yloc>32</yloc>
+      <yloc>176</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -246,7 +246,7 @@
       <value>
         <name>nome</name>
         <rename>nome</rename>
-        <update>Y</update>
+        <update>N</update>
       </value>
       <value>
         <name>codigo</name>
@@ -263,7 +263,34 @@
     <copies>1</copies>
     <GUI>
       <xloc>592</xloc>
-      <yloc>32</yloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>TableInput</type>
+    <name>ler_postgres</name>
+    <sql>SELECT UPPER(nome) AS nome, cod_depto AS codigo
+FROM universidade.departamento</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <connection>pg_origem</connection>
+    <lookup/>
+    <sql_from_file/>
+    <use_named_parameters>Y</use_named_parameters>
+    <specify_fields>N</specify_fields>
+    <validate_specified_fields>N</validate_specified_fields>
+    <fields/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>48</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -285,6 +312,11 @@
     <hop>
       <from>Filter rows</from>
       <to>Insert / update</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ler_postgres</from>
+      <to>Filter rows</to>
       <enabled>Y</enabled>
     </hop>
   </order>

@@ -11,7 +11,7 @@
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2026/12/04 16:41:54.693</created_date>
-    <modified_date>2026/12/05 23:25:06.755</modified_date>
+    <modified_date>2026/12/08 00:33:34.642</modified_date>
     <created_hop_version>2.20.0</created_hop_version>
     <modified_hop_version>2.20.0</modified_hop_version>
   </info>
@@ -574,6 +574,33 @@
     </partitioning>
     <attributes/>
   </transform>
+  <transform>
+    <type>TableInput</type>
+    <name>ler_postgres</name>
+    <sql>SELECT cod_disc AS codigo, nome, depto_responsavel AS departamento, creditos::int AS cr_total
+FROM universidade.disciplina</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <connection>pg_origem</connection>
+    <lookup/>
+    <sql_from_file/>
+    <use_named_parameters>Y</use_named_parameters>
+    <specify_fields>N</specify_fields>
+    <validate_specified_fields>N</validate_specified_fields>
+    <fields/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>352</xloc>
+      <yloc>48</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
   <order>
     <hop>
       <from>ler_componentes</from>
@@ -603,6 +630,11 @@
     <hop>
       <from>Filter rows</from>
       <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ler_postgres</from>
+      <to>Database lookup</to>
       <enabled>Y</enabled>
     </hop>
   </order>
