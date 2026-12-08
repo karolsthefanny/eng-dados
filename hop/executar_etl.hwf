@@ -50,7 +50,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dim_departamento.hpl</filename>
+      <filename>${PROJECT_HOME}/dim_departamento.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -78,7 +78,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dim_disciplina.hpl</filename>
+      <filename>${PROJECT_HOME}/dim_disciplina.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -106,7 +106,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dim_professor.hpl</filename>
+      <filename>${PROJECT_HOME}/dim_professor.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -134,7 +134,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dim_semestre.hpl</filename>
+      <filename>${PROJECT_HOME}/dim_semestre.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -162,7 +162,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\fato_turma.hpl</filename>
+      <filename>${PROJECT_HOME}/fato_turma.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>

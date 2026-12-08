@@ -18,7 +18,7 @@
   <transform>
     <type>CSVInput</type>
     <name>ler_componentes</name>
-    <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dados\com-csv-componentes-curriculares-da-ufs.csv</filename>
+    <filename>${PROJECT_HOME}/dados\com-csv-componentes-curriculares-da-ufs.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
     <header>Y</header>

@@ -18,7 +18,7 @@
   <transform>
     <type>CSVInput</type>
     <name>ler_unidades</name>
-    <filename>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dados\uni-csv-unidades-academicas-da-ufs.csv</filename>
+    <filename>${PROJECT_HOME}/dados\uni-csv-unidades-academicas-da-ufs.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
     <header>Y</header>
