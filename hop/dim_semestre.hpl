@@ -240,7 +240,7 @@
     <rootUriNameFieldName/>
     <files>
       <file>
-        <name>C:\Users\menez\OneDrive\Desktop\UFS\2026.2\ENG DADOS\Engenharia-de-Dados-UFS\hop\dados</name>
+        <name>${PROJECT_HOME}/dados</name>
         <filemask>tur-csv-turmas-de-20.*\.csv</filemask>
         <exclude_filemask/>
         <file_required>N</file_required>

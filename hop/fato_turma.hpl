@@ -50,7 +50,7 @@
     <ignore_fields>N</ignore_fields>
     <files>
       <file>
-        <name>${Internal.Pipeline.Filename.Directory}/dados</name>
+        <name>${PROJECT_HOME}/dados</name>
         <filemask>tur-csv-turmas-de-20.*\.csv</filemask>
         <exclude_filemask/>
         <file_required>Y</file_required>
